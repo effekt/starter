@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { execSync } from 'node:child_process'
 import { existsSync } from 'node:fs'
 import { cp, readdir, readFile, rename, writeFile } from 'node:fs/promises'
 import { basename, dirname, join, resolve } from 'node:path'
@@ -78,6 +79,13 @@ async function main() {
     if (contents.includes(PLACEHOLDER)) {
       await writeFile(file, contents.replaceAll(PLACEHOLDER, slug))
     }
+  }
+
+  // 4. Initialize a git repository so `pnpm install` can install the git hooks.
+  try {
+    execSync('git init -q', { cwd: dest, stdio: 'ignore' })
+  } catch {
+    // git missing or unavailable — the project still works, hooks install on first commit.
   }
 
   console.log('✔ Done.\n')

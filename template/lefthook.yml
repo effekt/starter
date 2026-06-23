@@ -1,0 +1,19 @@
+# Local git hooks (lefthook) — mirror the CI gates on staged/changed files so
+# problems surface before they reach CI. Installed by the root `prepare` script.
+pre-commit:
+  parallel: true
+  commands:
+    biome:
+      glob: "*.{ts,tsx,js,jsx,mjs,cjs,json,jsonc,css}"
+      run: pnpm exec biome check --write --no-errors-on-unmatched {staged_files}
+      stage_fixed: true
+    catalog:
+      run: pnpm catalog:check
+
+pre-push:
+  parallel: true
+  commands:
+    typecheck:
+      run: pnpm typecheck
+    test:
+      run: pnpm test
