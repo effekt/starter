@@ -47,8 +47,7 @@ The app imports the styles in `apps/web/app/globals.css`:
 
 ```css
 @import "tailwindcss";
-@import "../../../packages/ui/src/index.css";
-@source "../../../packages/ui/src";
+@import "@repo/ui/styles.css";
 ```
 
 ## Generators & gates

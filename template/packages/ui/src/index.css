@@ -11,3 +11,6 @@
  */
 @import "../dist/tokens.css";
 @import "./animations.css";
+
+/* Declared here, not in the app, so importing the package scans its classes too. */
+@source ".";
