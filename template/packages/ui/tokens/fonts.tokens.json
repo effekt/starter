@@ -1,0 +1,13 @@
+{
+  "//": "Family fallback stacks (the :root default). The app overrides --font-sans / --font-serif at the <html> scope via next/font, so a loaded webfont wins; these stacks render before it loads and as the final fallback.",
+  "font": {
+    "sans": {
+      "$type": "fontFamily",
+      "$value": "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif"
+    },
+    "serif": {
+      "$type": "fontFamily",
+      "$value": "Georgia, 'Times New Roman', serif"
+    }
+  }
+}

@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+/* Design-system tokens (@theme) + utilities. CSS requires all @import rules
+   before other at-rules, so this precedes @source. */
+@import "../../../packages/ui/src/index.css";
+
+/* Scan the design system's source so its utility classes aren't purged. */
+@source "../../../packages/ui/src";
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+}
+
+/* Headings default to medium (500). Tailwind's preflight resets headings to
+   inherit (→ 400 from body); explicit `font-*` utilities still override this. */
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-weight: 500;
+  }
+}

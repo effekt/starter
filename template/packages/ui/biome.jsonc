@@ -1,0 +1,148 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.5.0/schema.json",
+  // Nested config (root: false) — merges with the root biome.jsonc, which owns
+  // formatting + the recommended ruleset. This file adds the design-system
+  // strict rules. https://biomejs.dev/guides/big-projects/
+  "root": false,
+  "extends": "//",
+  // Don't lint generated token output.
+  "files": {
+    "includes": ["**", "!dist", "!**/dist"]
+  },
+  // Recognize Tailwind v4 at-rules (@theme/@source/@utility/@apply) in the token CSS.
+  "css": {
+    "parser": {
+      "tailwindDirectives": true
+    }
+  },
+  // Ban `as unknown as` double-assertions + enforce boolean predicate naming.
+  "plugins": [
+    "../../scripts/biome-plugins/noUnknownCast.grit",
+    "../../scripts/biome-plugins/booleanNaming.grit"
+  ],
+  "linter": {
+    "rules": {
+      "suspicious": {
+        "noExplicitAny": "error",
+        "noEmptyBlockStatements": "error"
+      },
+      "correctness": {
+        "noUnusedImports": "error",
+        "noUnusedVariables": "error"
+      },
+      "complexity": {
+        "noExcessiveCognitiveComplexity": {
+          "level": "error",
+          "options": { "maxAllowedComplexity": 10 }
+        },
+        "noExcessiveLinesPerFunction": {
+          "level": "error",
+          "options": { "maxLines": 50, "skipBlankLines": true, "skipIifes": true }
+        }
+      },
+      "performance": {
+        "noBarrelFile": "error",
+        "noReExportAll": "error"
+      },
+      "style": {
+        "noJsxLiterals": "error",
+        "noMagicNumbers": "error",
+        "noNonNullAssertion": "error",
+        "useConst": "error",
+        "useExportType": "error",
+        "useImportType": "error",
+        "noDefaultExport": "error",
+        // Standard casing + ban bare single-char variables. `strictCase: false`
+        // allows runs of capitals (URL, ID). `_` (throwaway) is the only
+        // single-char name permitted. Object/type property names mirror external
+        // contracts, so they're left unenforced.
+        "useNamingConvention": {
+          "level": "error",
+          "options": {
+            "strictCase": false,
+            "requireAscii": true,
+            "conventions": [
+              { "selector": { "kind": "variable" }, "match": "_|.{2,}" },
+              { "selector": { "kind": "objectLiteralProperty" }, "match": ".*" },
+              { "selector": { "kind": "typeProperty" }, "match": ".*" }
+            ]
+          }
+        },
+        // Filename must equal an export name. Multi-export modules are exempted below.
+        "useFilenamingConvention": {
+          "level": "error",
+          "options": {
+            "requireAscii": true,
+            "filenameCases": ["export"]
+          }
+        },
+        // No raw hex colors — use the design tokens (CSS vars) instead.
+        "noHexColors": "error",
+        "noExcessiveLinesPerFile": {
+          "level": "error",
+          "options": { "maxLines": 200, "skipBlankLines": true }
+        }
+      },
+      "nursery": {
+        "useSortedClasses": {
+          "level": "error",
+          "options": { "functions": ["cva", "cn", "clsx", "twMerge"] }
+        }
+      }
+    }
+  },
+  "overrides": [
+    {
+      // The single sanctioned public barrel — and Storybook stories which
+      // legitimately default-export a meta object.
+      "includes": ["src/index.ts", "**/*.stories.tsx", "**/*.stories.ts"],
+      "linter": {
+        "rules": {
+          "performance": { "noBarrelFile": "off" },
+          "style": { "noDefaultExport": "off", "useFilenamingConvention": "off" },
+          "suspicious": { "noEmptyBlockStatements": "off" }
+        }
+      }
+    },
+    {
+      // Multi-export pure modules — no single export to name the file after.
+      "includes": ["**/*.types.ts", "**/*.constants.ts", "**/*Store.ts"],
+      "linter": {
+        "rules": {
+          "style": { "useFilenamingConvention": "off" }
+        }
+      }
+    },
+    {
+      // Build scripts, config + setup files: default-export config objects, keep
+      // dotted / kebab filenames, and use literal values freely.
+      "includes": ["scripts/**", "**/*.config.*", "**/*.setup.*", "**/*.mjs"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noDefaultExport": "off",
+            "useFilenamingConvention": "off",
+            "noMagicNumbers": "off",
+            "noExcessiveLinesPerFile": "off"
+          }
+        }
+      }
+    },
+    {
+      // Tests use literal timings / indices / expected values, don't follow
+      // filename===export, and grow with cases.
+      "includes": ["**/*.test.ts", "**/*.test.tsx", "**/__tests__/**"],
+      "linter": {
+        "rules": {
+          "suspicious": { "noEmptyBlockStatements": "off" },
+          "style": {
+            "noMagicNumbers": "off",
+            "useFilenamingConvention": "off",
+            "noExcessiveLinesPerFile": "off"
+          },
+          "complexity": { "noExcessiveLinesPerFunction": "off" }
+        }
+      }
+    }
+  ]
+}

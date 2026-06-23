@@ -1,0 +1,49 @@
+{
+  "//": "Tailwind --text-* type scale. Sizes are family-agnostic; compose family/weight/style via font-sans | font-serif | font-light/normal/medium | italic. Default font-weight: headings & display 500, body 400. line-height is a uniform 1.2 across the ramp.",
+  "text": {
+    "display-1": {
+      "$type": "typography",
+      "$value": { "fontSize": "64px", "lineHeight": 1.2, "fontWeight": 500 }
+    },
+    "display-2": {
+      "$type": "typography",
+      "$value": { "fontSize": "56px", "lineHeight": 1.2, "fontWeight": 500 }
+    },
+    "display-3": {
+      "$type": "typography",
+      "$value": { "fontSize": "50px", "lineHeight": 1.2, "fontWeight": 500 }
+    },
+    "h1": {
+      "$type": "typography",
+      "$value": { "fontSize": "42px", "lineHeight": 1.2, "fontWeight": 500 }
+    },
+    "h2": {
+      "$type": "typography",
+      "$value": { "fontSize": "34px", "lineHeight": 1.2, "fontWeight": 500 }
+    },
+    "h3": {
+      "$type": "typography",
+      "$value": { "fontSize": "25px", "lineHeight": 1.2, "fontWeight": 500 }
+    },
+    "h4": {
+      "$type": "typography",
+      "$value": { "fontSize": "22px", "lineHeight": 1.2, "fontWeight": 500 }
+    },
+    "h5": {
+      "$type": "typography",
+      "$value": { "fontSize": "20px", "lineHeight": 1.2, "fontWeight": 500 }
+    },
+    "h6": {
+      "$type": "typography",
+      "$value": { "fontSize": "18px", "lineHeight": 1.2, "fontWeight": 500 }
+    },
+    "paragraph": {
+      "$type": "typography",
+      "$value": { "fontSize": "16px", "lineHeight": 1.2, "fontWeight": 400 }
+    },
+    "caption": {
+      "$type": "typography",
+      "$value": { "fontSize": "14px", "lineHeight": 1.2, "fontWeight": 400 }
+    }
+  }
+}

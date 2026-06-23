@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit",
+        "hooks": [
+          {
+            "type": "prompt",
+            "prompt": "Review ONLY the comments and documentation prose added or changed in this file edit. For Edit/MultiEdit, focus on the newly added text; for Write, the whole content. FAIL the check if any added comment or doc line is: (1) negative inventory — names absent or intentionally-omitted technologies, or describes template/repo origin, migration history, or speculative future integrations (e.g. 'no X yet', 'intentionally omitted', 'copied from', 'we will eventually'); (2) unnecessary — restates what the code already plainly says or narrates the obvious; (3) too verbose — could be cut to a short clause or removed without losing a non-obvious WHY. A good comment explains non-obvious intent or rationale. PASS if every added comment is necessary and concise, or if none were added (e.g. a pure code or config change). When failing, quote each offending line, give a one-line reason, and say whether to tighten or delete it. Hook input follows:\n$ARGUMENTS",
+            "continueOnBlock": true,
+            "timeout": 30,
+            "statusMessage": "Reviewing comments"
+          }
+        ]
+      }
+    ]
+  }
+}

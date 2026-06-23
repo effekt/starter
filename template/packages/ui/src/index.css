@@ -1,0 +1,13 @@
+/*
+ * @repo/ui — design system styles.
+ * Import once in your app, AFTER `@import "tailwindcss"`:
+ *
+ *   @import "tailwindcss";
+ *   @import "@repo/ui/styles.css";
+ *
+ * Provides the @theme tokens (colors, spacing, radius, type scale, shadows, …)
+ * and the transition-* / animate-* utilities. Font faces are supplied by the
+ * consuming app (e.g. next/font), which sets `--font-sans` / `--font-serif`.
+ */
+@import "../dist/tokens.css";
+@import "./animations.css";

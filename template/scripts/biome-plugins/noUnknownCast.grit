@@ -1,0 +1,6 @@
+// Flag `x as unknown as T` double-assertions. Biome has no built-in rule for
+// this (noExplicitAny only catches `as any`), so this GritQL plugin fills the
+// gap. Use a type guard, `satisfies`, or a typed fixture instead.
+`$value as unknown as $type` where {
+  register_diagnostic(span=$value, message="Avoid `as unknown as` double-assertions — use a type guard, `satisfies`, or a typed fixture.")
+}

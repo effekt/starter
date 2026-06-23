@@ -1,0 +1,26 @@
+{
+  "name": "__PROJECT_NAME__",
+  "version": "0.0.0",
+  "private": true,
+  "packageManager": "pnpm@10.18.1",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "start": "pnpm --filter web start",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "check": "biome check .",
+    "fix": "biome check --write .",
+    "gen": "pnpm --filter @repo/ui gen",
+    "catalog:check": "turbo run catalog:check",
+    "dupes": "jscpd"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.5.0",
+    "jscpd": "4.0.5",
+    "turbo": "2.9.18"
+  }
+}

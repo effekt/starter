@@ -1,0 +1,30 @@
+{
+  "name": "@effekt/create-starter",
+  "version": "0.1.0",
+  "description": "Scaffold a production-minded Turborepo + Next.js starter.",
+  "type": "module",
+  "bin": {
+    "create-effekt-starter": "bin/create.mjs"
+  },
+  "files": ["bin", "template"],
+  "keywords": [
+    "starter",
+    "turborepo",
+    "nextjs",
+    "react",
+    "typescript",
+    "tailwindcss",
+    "monorepo",
+    "design-system",
+    "scaffold"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/effekt/starter.git"
+  },
+  "author": "Jesse Wheeler (https://github.com/effekt)",
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT"
+}

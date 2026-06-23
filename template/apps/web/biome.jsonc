@@ -1,0 +1,78 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.5.0/schema.json",
+  // Nested config (root: false) — merges with the root biome.jsonc. Adds the
+  // app-strict rules. Lighter than packages/ui: Next route files default-export
+  // and the app legitimately carries UI copy, so noDefaultExport / noJsxLiterals
+  // are NOT enabled here. https://biomejs.dev/guides/big-projects/
+  "root": false,
+  "extends": "//",
+  "files": {
+    "includes": ["**", "!.next", "!**/.next", "!next-env.d.ts"]
+  },
+  // Recognize Tailwind v4 at-rules (@theme/@source/@utility/@apply) in globals.css.
+  "css": {
+    "parser": {
+      "tailwindDirectives": true
+    }
+  },
+  "plugins": [
+    "../../scripts/biome-plugins/noUnknownCast.grit",
+    "../../scripts/biome-plugins/booleanNaming.grit"
+  ],
+  "linter": {
+    "rules": {
+      "suspicious": {
+        "noExplicitAny": "error",
+        "noEmptyBlockStatements": "error"
+      },
+      "correctness": {
+        "noUnusedImports": "error",
+        "noUnusedVariables": "error"
+      },
+      "complexity": {
+        "noExcessiveCognitiveComplexity": {
+          "level": "error",
+          "options": { "maxAllowedComplexity": 12 }
+        }
+      },
+      "performance": {
+        "noReExportAll": "error"
+      },
+      "style": {
+        "noNonNullAssertion": "error",
+        "useConst": "error",
+        "useExportType": "error",
+        "useImportType": "error",
+        "useNamingConvention": {
+          "level": "error",
+          "options": {
+            "strictCase": false,
+            "requireAscii": true,
+            "conventions": [
+              { "selector": { "kind": "variable" }, "match": "_|.{2,}" },
+              { "selector": { "kind": "objectLiteralProperty" }, "match": ".*" },
+              { "selector": { "kind": "typeProperty" }, "match": ".*" }
+            ]
+          }
+        }
+      },
+      "nursery": {
+        "useSortedClasses": {
+          "level": "error",
+          "options": { "functions": ["cva", "cn", "clsx", "twMerge"] }
+        }
+      }
+    }
+  },
+  "overrides": [
+    {
+      // Tests use literal expected values and grow with cases.
+      "includes": ["**/*.test.ts", "**/*.test.tsx", "**/__tests__/**"],
+      "linter": {
+        "rules": {
+          "suspicious": { "noEmptyBlockStatements": "off" }
+        }
+      }
+    }
+  ]
+}
