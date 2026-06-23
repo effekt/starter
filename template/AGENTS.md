@@ -8,11 +8,22 @@ A Turborepo + pnpm monorepo: a Next.js (App Router) app and a Tailwind v4 design
 
 ```
 apps/
-  web/              # Next.js 16 app — App Router, React 19
+  web/
+    app/                # routes only — pages compose sections, no inline fetch/logic
+    components/server/  # server components (default)
+    components/client/  # client islands ('use client')
+    hooks/              # reusable React hooks
+    lib/                # framework-agnostic helpers (pure functions)
+    stores/             # client state (useSyncExternalStore)
 packages/
-  ui/               # @repo/ui — design tokens (Style Dictionary → @theme) + cn util
+  ui/                 # @repo/ui — design tokens (Style Dictionary → @theme), cn, components
   typescript-config/  # @repo/typescript-config — shared TS configs
 ```
+
+Kind-first surfaces, one responsibility each. Prefer server components; reach for a
+client island only when you need interactivity or state. Shared presentational UI lives
+in `@repo/ui`; app-specific composition in `apps/web`. `pnpm gen` writes to the right
+surface — check the relevant `CATALOG.md` before adding a unit, to reuse rather than duplicate.
 
 ## Commands
 
