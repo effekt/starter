@@ -6,7 +6,10 @@
   "bin": {
     "create-effekt-starter": "bin/create.mjs"
   },
-  "files": ["bin", "template"],
+  "files": ["bin", "src", "template"],
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
   "keywords": [
     "starter",
     "turborepo",
@@ -24,7 +27,7 @@
   },
   "author": "Jesse Wheeler (https://github.com/effekt)",
   "engines": {
-    "node": ">=18"
+    "node": ">=22"
   },
   "license": "MIT"
 }
