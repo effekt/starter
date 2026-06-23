@@ -22,6 +22,29 @@ pnpm install
 pnpm dev          # http://localhost:3000
 ```
 
+## Options
+
+Run it bare and answer the prompts, or pass flags to skip them (`--yes` accepts every default).
+
+**Agent config** — `--agent=<claude|codex|cursor|copilot|all|none>` (default `claude`). `AGENTS.md`
+is the shared source; the flag selects the wrappers: `CLAUDE.md` + `.claude/` hook, `.cursor/rules`,
+or `.github/copilot-instructions.md`.
+
+**Tooling** — on by default; opt out per flag:
+
+| Flag | Removes |
+|------|---------|
+| `--no-tests` | Vitest + Testing Library |
+| `--no-lefthook` | local git hooks |
+| `--no-commitlint` | conventional-commit enforcement |
+| `--no-jscpd` | duplication detection |
+| `--no-ci` | the GitHub Actions workflow |
+| `--no-determinism` | the `gen` + `CATALOG.md` system |
+
+```bash
+npx github:effekt/starter my-app --agent=codex --no-jscpd --no-commitlint
+```
+
 ## What's inside
 
 ```
