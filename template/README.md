@@ -23,17 +23,21 @@ pnpm dev            # http://localhost:3000
 
 ## Scripts
 
-| Command | What it does |
-|---------|--------------|
-| `pnpm dev` | Run the web app in dev (Turbopack) |
-| `pnpm build` | Build tokens, then build the web app |
-| `pnpm start` | Start the production server |
-| `pnpm typecheck` | `tsc --noEmit` across all packages |
-| `pnpm test` | Run Vitest across all packages |
-| `pnpm check` / `pnpm fix` | Lint + format with Biome |
-| `pnpm gen Name` | Scaffold a born-compliant design-system component |
-| `pnpm catalog:check` | Fail if any `CATALOG.md` reuse-index is stale |
-| `pnpm dupes` | Copy-paste detection (jscpd) |
+- `pnpm dev` — run the app in dev (Turbopack)
+- `pnpm build` — build tokens, then the app (Turborepo-ordered, cached)
+- `pnpm start` — start the production server
+- `pnpm typecheck` — `tsc --noEmit` across packages
+<!--if:tests-->
+- `pnpm test` — Vitest across packages
+<!--/if:tests-->
+- `pnpm check` / `pnpm fix` — lint + format with Biome
+<!--if:determinism-->
+- `pnpm gen Name` — scaffold a born-compliant design-system component
+- `pnpm catalog:check` — fail if a `CATALOG.md` reuse-index is stale
+<!--/if:determinism-->
+<!--if:jscpd-->
+- `pnpm dupes` — copy-paste detection (jscpd)
+<!--/if:jscpd-->
 
 ## The design system (`packages/ui`)
 
@@ -50,16 +54,16 @@ The app imports the styles in `apps/web/app/globals.css`:
 @import "@repo/ui/styles.css";
 ```
 
+Add components under `packages/ui/src/components/` and re-export them from `src/index.ts`.
+<!--if:determinism-->
+
 ## Generators & gates
 
-`pnpm gen Name` scaffolds a born-compliant component folder (component + types + test,
-plus optional `--hook` / `--store` / `--constants` / `--stories`), formats it, updates the
-barrel, and regenerates `CATALOG.md` — a reuse-index of every unit that `pnpm catalog:check`
-keeps honest in CI. `packages/ui` runs a strict Biome ruleset (one unit per file, no barrels,
-no `any`, no magic numbers, no raw hex, sorted Tailwind classes, line caps); `apps/web` runs a
-lighter subset. `pnpm dupes` adds copy-paste detection. See `AGENTS.md` for the full list.
-
-Add components with `pnpm gen`, then re-export them from `packages/ui/src/index.ts`.
+`pnpm gen Name` scaffolds a born-compliant component folder (component + types + test, plus
+optional `--hook` / `--store` / `--constants` / `--stories`), formats it, updates the barrel,
+and regenerates `CATALOG.md` — a reuse-index of every unit that `pnpm catalog:check` keeps
+honest in CI. See `AGENTS.md` for the full set of quality gates.
+<!--/if:determinism-->
 
 ## Fonts
 

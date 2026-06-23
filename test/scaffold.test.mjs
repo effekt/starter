@@ -113,3 +113,28 @@ test('minimal (everything off, agent none) is still a valid tree', async (t) => 
   assert.doesNotThrow(() => JSON.parse(JSON.stringify(pkg)))
   assert.ok(await exists(dir, 'turbo.json'))
 })
+
+const readText = (dir, rel) => readFile(join(dir, rel), 'utf8')
+
+test('default docs resolve markers and keep gen references', async (t) => {
+  const agents = await readText(await build(t), 'AGENTS.md')
+  assert.match(agents, /pnpm gen/)
+  assert.doesNotMatch(agents, /<!--if/)
+})
+
+test('no-determinism docs drop gen/catalog references and markers', async (t) => {
+  const dir = await build(t, { determinism: false })
+  for (const rel of ['AGENTS.md', 'README.md']) {
+    const doc = await readText(dir, rel)
+    assert.doesNotMatch(doc, /pnpm gen|catalog/i, `${rel} still references gen/catalog`)
+    assert.doesNotMatch(doc, /<!--/, `${rel} has a leftover marker`)
+  }
+})
+
+test('no-tests docs drop the Vitest references', async (t) => {
+  assert.doesNotMatch(await readText(await build(t, { tests: false }), 'AGENTS.md'), /Vitest|pnpm test/)
+})
+
+test('agent=codex docs drop the .claude hook reference', async (t) => {
+  assert.doesNotMatch(await readText(await build(t, { agent: 'codex' }), 'AGENTS.md'), /\.claude\/settings\.json/)
+})

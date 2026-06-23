@@ -1,6 +1,7 @@
 import { cp, readFile, rename, writeFile } from 'node:fs/promises'
 import { basename, dirname, join } from 'node:path'
 import { applyAgent } from './apply-agent.mjs'
+import { applyDocs } from './apply-docs.mjs'
 import { applyTooling } from './apply-tooling.mjs'
 import { PLACEHOLDER, TEMPLATE_DIR, TEXT_EXT } from './constants.mjs'
 import { removeEmptyDir } from './remove-empty-dir.mjs'
@@ -29,4 +30,6 @@ export async function scaffold(dest, opts) {
     const contents = await readFile(file, 'utf8')
     if (contents.includes(PLACEHOLDER)) await writeFile(file, contents.replaceAll(PLACEHOLDER, opts.name))
   }
+
+  await applyDocs(dest, opts)
 }
